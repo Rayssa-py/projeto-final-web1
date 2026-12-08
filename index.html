@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine Maranguape - Reserva de Lugares</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+
+    <h1>Cine Maranguape</h1>
+    <p>Sessão: Mostra de Cinema Maranguape - Sala 01</p>
+
+  </header>
+
+  <main class="principal">
+
+    <section class="area-mapa">
+      <h2>Escolha seus assentos</h2>
+
+      <div class="tela">TELA</div>
+
+      <ul class="legenda">
+
+        <li><div class="cor disponivel"></div> Disponível</li>
+        <li><div class="cor selecionado"></div> Selecionado</li>
+        <li><div class="cor ocupado"></div> Ocupado</li>
+
+      </ul>
+
+      <div class="mapa">
+
+        <div class="fileira">
+
+          <p class="letra">A</p>
+          <button type="button" class="assento">A1</button>
+          <button type="button" class="assento">A2</button>
+          <button type="button" class="assento ocupado">A3</button>
+          <button type="button" class="assento ocupado">A4</button>
+          <button type="button" class="assento">A5</button>
+          <button type="button" class="assento">A6</button>
+
+        </div>
+
+        <div class="fileira">
+
+          <p class="letra">B</p>
+          <button type="button" class="assento">B1</button>
+          <button type="button" class="assento">B2</button>
+          <button type="button" class="assento">B3</button>
+          <button type="button" class="assento">B4</button>
+          <button type="button" class="assento ocupado">B5</button>
+          <button type="button" class="assento">B6</button>
+
+        </div>
+
+        <div class="fileira">
+
+          <p class="letra">C</p>
+          <button type="button" class="assento ocupado">C1</button>
+          <button type="button" class="assento">C2</button>
+          <button type="button" class="assento">C3</button>
+          <button type="button" class="assento">C4</button>
+          <button type="button" class="assento">C5</button>
+          <button type="button" class="assento">C6</button>
+
+        </div>
+
+        <div class="fileira">
+
+          <p class="letra">D</p>
+          <button type="button" class="assento">D1</button>
+          <button type="button" class="assento">D2</button>
+          <button type="button" class="assento">D3</button>
+          <button type="button" class="assento ocupado">D4</button>
+          <button type="button" class="assento ocupado">D5</button>
+          <button type="button" class="assento">D6</button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <aside class="resumo">
+
+      <h2>Resumo da Reserva</h2>
+
+      <p><strong>Assentos:</strong> <strong id="lista-assentos">Nenhum</strong></p>
+      <p><strong>Quantidade:</strong> <strong id="qtd-assentos">0</strong></p>
+      <p><strong>Total: R$</strong> <strong id="valor-total">0,00</strong></p>
+
+      <p class="mensagem" id="mensagem"></p>
+
+      <button type="button" id="btn-confirmar" class="botao confirmar">Confirmar Reserva</button>
+      <button type="button" id="btn-limpar" class="botao limpar">Limpar Seleção</button>
+      
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    <p>Desenvolvimento WEB I - IFCE Campus Maranguape (2026)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
