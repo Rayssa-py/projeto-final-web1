@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎬 CineReserva — Sistema Web de Seleção e Reserva de Lugares
+# 🎬 CineMaranguape — Sistema Web de Seleção e Reserva de Lugares
 
 **Aplicação web interativa desenvolvida como Trabalho Final da disciplina de Desenvolvimento WEB I**  
 *Instituto Federal do Ceará (IFCE) — Campus Maranguape | 2026*  
@@ -20,7 +20,7 @@
 
 ## 📋 Sobre o Projeto
 
-O **CineReserva** é uma simulação de sistema de seleção e reserva de assentos para uma sala de cinema, executado diretamente no navegador. O projeto tem como foco aplicar boas práticas de estruturação semântica, estilização responsiva com Flexbox e manipulação dinâmica do DOM utilizando exclusivamente **HTML, CSS e JavaScript puros** (sem frameworks ou bibliotecas externas).
+O **CineMaranguape** é uma simulação de sistema de seleção e reserva de assentos para uma sala de cinema, executado diretamente no navegador. O projeto tem como foco aplicar boas práticas de estruturação semântica, estilização responsiva com Flexbox e manipulação dinâmica do DOM utilizando exclusivamente **HTML, CSS e JavaScript puros** (sem frameworks ou bibliotecas externas).
 
 ### ✨ Funcionalidades Planejadas
 - [x] **RF01:** Mapa de lugares identificados individualmente por fileira e número.
