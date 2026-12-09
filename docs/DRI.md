@@ -1,7 +1,7 @@
 # Documento de Requisitos Iniciais (DRI)
 
 ## 1. Identificação
-* **Nome da aplicação:** CineReserva — Sistema Web de Seleção e Reserva de Lugares
+* **Nome da aplicação:** CineMaranguape — Sistema Web de Seleção e Reserva de Lugares
 * **Contexto escolhido:** Cinema (Simulação de reserva de assentos em sala de exibição)
 * **Data de criação:** 08/12/2026
 * **Data da última atualização:** 08/12/2026
@@ -16,7 +16,7 @@
 ---
 
 ## 2. Descrição da aplicação
-O **CineReserva** é uma aplicação web interativa que simula o processo de escolha e reserva de poltronas em uma sala de cinema diretamente pelo navegador. O sistema é voltado para espectadores que desejam visualizar a disposição dos assentos de uma sessão, verificar quais lugares estão livres ou ocupados e selecionar suas poltronas de preferência.
+O **CineMaranguape** é uma aplicação web interativa que simula o processo de escolha e reserva de poltronas em uma sala de cinema diretamente pelo navegador. O sistema é voltado para espectadores que desejam visualizar a disposição dos assentos de uma sessão, verificar quais lugares estão livres ou ocupados e selecionar suas poltronas de preferência.
 
 Na aplicação, o usuário poderá visualizar o mapa completo da sala, clicar nos assentos disponíveis para marcá-los ou desmarcá-los, alternar o tipo de ingresso (Inteira ou Meia-entrada), acompanhar em tempo real os códigos dos lugares escolhidos e o valor total da compra, além de confirmar a reserva ou limpar a seleção atual.
 
@@ -64,3 +64,4 @@ Na aplicação, o usuário poderá visualizar o mapa completo da sala, clicar no
 | :--- | :--- | :--- |
 | 03/12/2026 | Criação do repositório público, convite aos colaboradores da equipe e publicação do `README.md` inicial. | Iniciar o projeto no prazo estabelecido e formalizar a divisão de papéis entre os integrantes. |
 | 08/12/2026 | Criação da primeira versão válida do DRI com requisitos funcionais, técnicos e decisões de layout. | Formalizar o escopo do projeto e alinhar a equipe antes da implementação. |
+| 08/12/2026 | Definição oficial do nome da aplicação como **CineMaranguape** e escolha dos três filmes em cartaz na vitrine inicial. | Manter coerência entre o Documento de Requisitos e a estrutura HTML implementada. |
