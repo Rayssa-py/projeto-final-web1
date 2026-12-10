@@ -30,7 +30,7 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
 - [ ] **RF05:** Seleção de tipo de ingresso (Inteira / Meia-entrada) ou sessão.
 - [ ] **RF06:** Painel de resumo listando os códigos dos assentos selecionados e quantidade.
 - [ ] **RF07:** Confirmação de reserva e limpeza de seleção.
-
+- [ ] **RF08:** Navegação fluida entre catálogo de filmes, seleção de salas e mapa de reserva.
 ---
 
 ## 👥 Equipe e Responsabilidades
