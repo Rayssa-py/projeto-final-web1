@@ -33,7 +33,7 @@ Na aplicação, o usuário poderá visualizar o mapa completo da sala, clicar no
 | **RF05** | Permitir ao usuário selecionar o tipo de ingresso (Inteira: R$ 30,00 / Meia-entrada: R$ 15,00), atualizando o cálculo dinamicamente. | Sim |
 | **RF06** | Exibir um painel de resumo atualizado dinamicamente com a lista dos códigos dos assentos selecionados e a quantidade total. | Sim |
 | **RF07** | Disponibilizar um botão "Confirmar Reserva" que altera os assentos selecionados para ocupados e reinicia o resumo, e um botão "Limpar Seleção". | Sim |
-
+| **RF08** | Permitir a navegação entre as telas de catálogo de filmes, seleção de sala/horário e mapa de reserva, mantendo o contexto selecionado. | Sim |
 ---
 
 ## 4. Requisitos técnicos
@@ -55,7 +55,7 @@ Na aplicação, o usuário poderá visualizar o mapa completo da sala, clicar no
 | **Como serão organizados?** | Em fileiras horizontais alinhadas com Flexbox (`display: flex`), posicionadas abaixo de uma representação visual da "Tela do Cinema". |
 | **Como o usuário identificará os estados dos lugares?** | Por meio de diferenciação visual por cores e uma legenda fixa na interface: **Disponível** (cinza/verde claro), **Selecionado** (azul/destaque) e **Ocupado** (vermelho/escuro com cursor bloqueado). |
 | **Quais informações serão apresentadas na página?** | Nome do cinema, dados fictícios do filme/sessão, legenda de status dos assentos, mapa interativo, seletor de tipo de ingresso, lista de assentos selecionados, quantidade, valor total em reais (R$) e botões de ação. |
-
+| 10/12/2026 | Inclusão do requisito `RF08` (navegação entre etapas) no DRI. | Alinhar o documento de requisitos com a estrutura HTML e o planejamento JavaScript da equipe. |
 ---
 
 ## 6. Histórico de alterações
