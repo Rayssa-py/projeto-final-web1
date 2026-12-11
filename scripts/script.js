@@ -5,9 +5,11 @@ const botaoVoltarCatalogo = document.getElementById("btn-voltar-catalogo");
 const botaoVoltarSalas = document.getElementById("btn-voltar-salas");
 const tituloFilme = document.getElementById("titulo-filme-selecionado");
 const infoSessao = document.getElementById("info-sessao-atual");
+const mapaAssentos = document.querySelector(".mapa-assentos");
 
 let filmeAtual = "";
 let salaAtual = "";
+let assentosSelecionados = [];
 
 function mostrarTela(idTela) {
   for (let i = 0; i < telas.length; i++) {
@@ -44,5 +46,33 @@ botaoVoltarCatalogo.addEventListener("click", function () {
 botaoVoltarSalas.addEventListener("click", function () {
   mostrarTela("tela-salas");
 });
+
+function definirEstado(assento, estado) {
+  assento.classList.remove("livre", "selecionado", "ocupado");
+  assento.classList.add(estado);
+}
+
+function clicarNoAssento(evento) {
+  let assento = evento.target.closest(".assento");
+  if (assento === null) {
+    return;
+  }
+
+  let codigo = assento.dataset.assento;
+
+  if (assento.classList.contains("selecionado")) {
+    definirEstado(assento, "livre");
+    assentosSelecionados = assentosSelecionados.filter(function (item) {
+      return item !== codigo;
+    });
+  } else {
+    definirEstado(assento, "selecionado");
+    assentosSelecionados.push(codigo);
+  }
+
+  assentosSelecionados.sort();
+}
+
+mapaAssentos.addEventListener("click", clicarNoAssento);
 
 mostrarTela("tela-catalogo");
