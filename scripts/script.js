@@ -6,6 +6,7 @@ const botaoVoltarSalas = document.getElementById("btn-voltar-salas");
 const tituloFilme = document.getElementById("titulo-filme-selecionado");
 const infoSessao = document.getElementById("info-sessao-atual");
 const mapaAssentos = document.querySelector(".mapa-assentos");
+const mensagem = document.getElementById("mensagem-reserva");
 
 let filmeAtual = "";
 let salaAtual = "";
@@ -52,6 +53,16 @@ function definirEstado(assento, estado) {
   assento.classList.add(estado);
 }
 
+function exibirMensagem(texto, tipo) {
+  mensagem.textContent = texto;
+  mensagem.className = "mensagem " + tipo;
+}
+
+function limparMensagem() {
+  mensagem.textContent = "";
+  mensagem.className = "mensagem";
+}
+
 function clicarNoAssento(evento) {
   let assento = evento.target.closest(".assento");
   if (assento === null) {
@@ -59,6 +70,11 @@ function clicarNoAssento(evento) {
   }
 
   let codigo = assento.dataset.assento;
+
+  if (assento.classList.contains("ocupado")) {
+    exibirMensagem("O assento " + codigo + " está ocupado.", "erro");
+    return;
+  }
 
   if (assento.classList.contains("selecionado")) {
     definirEstado(assento, "livre");
@@ -71,6 +87,7 @@ function clicarNoAssento(evento) {
   }
 
   assentosSelecionados.sort();
+  limparMensagem();
 }
 
 mapaAssentos.addEventListener("click", clicarNoAssento);
