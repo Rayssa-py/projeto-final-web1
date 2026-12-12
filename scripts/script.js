@@ -7,6 +7,8 @@ const tituloFilme = document.getElementById("titulo-filme-selecionado");
 const infoSessao = document.getElementById("info-sessao-atual");
 const mapaAssentos = document.querySelector(".mapa-assentos");
 const mensagem = document.getElementById("mensagem-reserva");
+const listaAssentos = document.getElementById("lista-assentos");
+const quantidadeAssentos = document.getElementById("qtd-assentos");
 
 let filmeAtual = "";
 let salaAtual = "";
@@ -63,6 +65,18 @@ function limparMensagem() {
   mensagem.className = "mensagem";
 }
 
+function atualizarResumo() {
+  if (assentosSelecionados.length === 0) {
+    listaAssentos.textContent = "Nenhum";
+  } else {
+    listaAssentos.textContent = assentosSelecionados.join(", ");
+  }
+
+  if (quantidadeAssentos) {
+    quantidadeAssentos.textContent = assentosSelecionados.length;
+  }
+}
+
 function clicarNoAssento(evento) {
   let assento = evento.target.closest(".assento");
   if (assento === null) {
@@ -88,8 +102,10 @@ function clicarNoAssento(evento) {
 
   assentosSelecionados.sort();
   limparMensagem();
+  atualizarResumo();
 }
 
 mapaAssentos.addEventListener("click", clicarNoAssento);
 
 mostrarTela("tela-catalogo");
+atualizarResumo();
