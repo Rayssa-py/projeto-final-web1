@@ -15,9 +15,7 @@ const mensagem = document.getElementById("mensagem-reserva");
 const botaoConfirmar = document.getElementById("btn-confirmar");
 const botaoLimpar = document.getElementById("btn-limpar");
 
-const precoInteira = 30;
-const precoMeia = 15;
-
+let precoInteira = 0;
 let filmeAtual = "";
 let salaAtual = "";
 let assentosSelecionados = [];
@@ -63,7 +61,7 @@ function obterSessao() {
 
 function obterPrecoUnitario() {
   if (tipoIngresso.value === "meia") {
-    return precoMeia;
+    return precoInteira / 2;
   }
   return precoInteira;
 }
@@ -180,6 +178,7 @@ for (let i = 0; i < botoesVerSalas.length; i++) {
 for (let i = 0; i < botoesSala.length; i++) {
   botoesSala[i].addEventListener("click", function () {
     salaAtual = botoesSala[i].dataset.sala;
+    precoInteira = Number(botoesSala[i].dataset.preco);
     infoSessao.textContent = filmeAtual + " • " + salaAtual;
     prepararMapa();
     mostrarTela("tela-reserva");
