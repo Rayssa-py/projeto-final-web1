@@ -12,6 +12,7 @@ const quantidadeAssentos = document.getElementById("qtd-assentos");
 const tipoIngresso = document.getElementById("tipo-ingresso");
 const valorTotal = document.getElementById("valor-total");
 const botaoLimpar = document.getElementById("btn-limpar");
+const botaoConfirmar = document.getElementById("btn-confirmar");
 
 const precoInteira = 30;
 const precoMeia = 15;
@@ -138,7 +139,27 @@ function limparSelecao() {
   exibirMensagem("Seleção limpa.", "sucesso");
 }
 
+function confirmarReserva() {
+  if (assentosSelecionados.length === 0) {
+    exibirMensagem("Selecione pelo menos um assento.", "erro");
+    return;
+  }
+
+  let lista = assentosSelecionados.join(", ");
+  let total = valorTotal.textContent;
+
+  for (let i = 0; i < assentosSelecionados.length; i++) {
+    let assento = mapaAssentos.querySelector('[data-assento="' + assentosSelecionados[i] + '"]');
+    definirEstado(assento, "ocupado");
+  }
+
+  assentosSelecionados = [];
+  atualizarResumo();
+  exibirMensagem("Reserva confirmada! Assentos: " + lista + ". Total: R$ " + total + ".", "sucesso");
+}
+
 mapaAssentos.addEventListener("click", clicarNoAssento);
+botaoConfirmar.addEventListener("click", confirmarReserva);
 botaoLimpar.addEventListener("click", limparSelecao);
 
 tipoIngresso.addEventListener("change", atualizarResumo);
