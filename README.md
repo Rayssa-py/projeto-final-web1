@@ -8,11 +8,13 @@
 
 <br>
 
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Publicado-green?style=for-the-badge)
 ![Instituição](https://img.shields.io/badge/IFCE-Campus%20Maranguape-green?style=for-the-badge)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+### 🌐 [Acessar o CineMaranguape](https://rayssa-py.github.io/projeto-final-web1/)
 
 </div>
 
@@ -20,17 +22,19 @@
 
 ## 📋 Sobre o Projeto
 
-O **CineMaranguape** é uma simulação de sistema de seleção e reserva de assentos para uma sala de cinema, executado diretamente no navegador. O projeto tem como foco aplicar boas práticas de estruturação semântica, estilização responsiva com Flexbox e manipulação dinâmica do DOM utilizando exclusivamente **HTML, CSS e JavaScript puros** (sem frameworks ou bibliotecas externas).
+O **CineMaranguape** é uma simulação de sistema de seleção e reserva de assentos para sessões de cinema, executado diretamente no navegador. O projeto tem como foco aplicar boas práticas de estruturação semântica, organização do layout e do mapa de assentos com Flexbox e manipulação dinâmica do DOM, utilizando exclusivamente **HTML, CSS e JavaScript puros** (sem frameworks ou bibliotecas externas).
 
-### ✨ Funcionalidades implementadas
+### ✨ Funcionalidades do Projeto
+
 - [x] **RF01:** Mapa de lugares identificados individualmente por fileira e número.
 - [x] **RF02:** Seleção e desmarcação interativa de assentos disponíveis via clique.
 - [x] **RF03:** Bloqueio de seleção para assentos previamente ocupados.
 - [x] **RF04:** Cálculo automático do valor total da reserva em tempo real.
-- [x] **RF05:** Seleção de tipo de ingresso (Inteira / Meia-entrada), com preço por sessão.
-- [x] **RF06:** Painel de resumo listando os códigos dos assentos selecionados e quantidade.
-- [x] **RF07:** Confirmação de reserva e limpeza de seleção.
-- [x] **RF08:** Navegação fluida entre catálogo de filmes, seleção de salas e mapa de reserva.
+- [x] **RF05:** Seleção do tipo de ingresso (Inteira / Meia-entrada), com preço por sessão.
+- [ ] **RF06:** Painel de resumo listando os códigos dos assentos selecionados e a quantidade total (pendente de integração do contador no HTML).
+- [x] **RF07:** Confirmação de reserva e limpeza da seleção.
+- [x] **RF08:** Navegação entre catálogo de filmes, seleção de salas e mapa de reserva.
+
 ---
 
 ## 👥 Equipe e Responsabilidades
@@ -71,24 +75,27 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
 ### 🛠️ Divisão de Tarefas
 
 * **Rayssa Emelly (`@Rayssa-py`) — Planejamento, Integração, Validação e Testes**
-  * Elaboração e manutenção da documentação técnica (README, DRI e Relatório de Testes).
-  * Organização do cronograma, revisão dos commits e integração entre HTML, CSS e JS.
+  * Elaboração e manutenção da documentação do projeto (README, DRI e Relatório de Testes).
+  * Elaboração e revisão do wireframe da aplicação.
+  * Organização do cronograma, acompanhamento dos commits e integração entre HTML, CSS e JavaScript.
   * Execução dos casos de teste, registro de falhas e validação das correções.
 
 * **Felipe Chen Fan (`@felipechen14-droid`) — Estruturação HTML**
   * Construção da estrutura base da página (`index.html`) utilizando tags semânticas (`RT01`).
-  * Organização das seções de tela do cinema, mapa de assentos, legenda e painel de resumo.
-  * Garantia de acessibilidade e identificação clara dos elementos para integração com CSS e JS.
+  * Organização das seções do catálogo de filmes, seleção de salas, mapa de assentos, legenda e painel de resumo.
+  * Identificação e organização dos elementos para integração com CSS e JavaScript.
 
 * **John Keyrrison (`@JKeyrrison`) — Estilização e Layout CSS**
-  * Desenvolvimento da identidade visual e estilos da aplicação (`style.css`).
+  * Desenvolvimento da identidade visual e dos estilos da aplicação (`style.css`).
   * Organização e alinhamento das fileiras e colunas do mapa de lugares utilizando **Flexbox** (`RT02`).
-  * Diferenciação visual clara entre os estados dos assentos (disponível, selecionado e ocupado).
+  * Diferenciação visual entre os estados dos assentos (disponível, selecionado e ocupado).
 
 * **Leandro Willyan (`@le4ndror`) — Lógica e Interatividade JavaScript**
-  * Implementação de toda a regra de negócio e eventos de clique (`scripts/script.js` / `RT03`).
-  * Controle de alternância de estado dos assentos, bloqueio de lugares ocupados e cálculos dinâmicos.
-  * Atualização em tempo real do resumo da compra e finalização da reserva.
+  * Elaboração e atualização do planejamento das funcionalidades JavaScript.
+  * Implementação da lógica de funcionamento e dos eventos de clique (`scripts/script.js` / `RT03`).
+  * Controle da alternância de estados dos assentos, bloqueio de lugares ocupados e cálculos dinâmicos.
+  * Atualização do resumo da reserva, confirmação e limpeza da seleção.
+  * Implementação da navegação entre as telas da aplicação.
 
 ---
 
@@ -100,32 +107,62 @@ projeto-final-web1/
 ├── style.css                   # Estilização e mapa de assentos com Flexbox
 ├── scripts/
 │   └── script.js               # Lógica de seleção, regras e cálculos em JS
-├── img/                        # Imagens e ícones do projeto
+├── img/                        # Imagens do projeto
 ├── docs/                       # Documentação exigida na disciplina
 │   ├── DRI.md                  # Documento de Requisitos Iniciais
 │   ├── wireframe.png           # Esboço visual original
-│   ├── wireframe-revisado.png  # Esboço atualizado
-│   ├── planejamentojs.md      # Planejamento lógico das funções JS
-│   └── relatorio-testes.md     # Registro de validação e testes
+│   ├── wireframe-revisado.png   # Esboço atualizado
+│   ├── planejamentojs.md       # Planejamento das funcionalidades JS
+│   └── relatorio-testes.md      # Registro de validação e testes
 └── README.md                   # Apresentação geral do projeto
-
 ```
 
-## Execução e publicação
+---
 
-Abra `index.html` no navegador ou execute `python3 -m http.server 8000` na raiz e acesse `http://localhost:8000`.
+## 🌐 Publicação no GitHub Pages
 
-Endereço previsto do GitHub Pages: https://rayssa-py.github.io/projeto-final-web1/ (publicação a confirmar pela equipe).
+A aplicação está publicada no GitHub Pages e pode ser acessada diretamente pelo navegador, sem necessidade de instalação.
 
-A reserva é uma simulação: os dados são mantidos apenas enquanto a página está aberta.
+**Endereço da aplicação:**
 
-## Documentação
+https://rayssa-py.github.io/projeto-final-web1/
 
-- [DRI](docs/DRI.md)
-- [Wireframe original](docs/wireframe.png) e [revisado](docs/wireframe-revisado.png)
+---
+
+## ▶️ Execução Local
+
+Para executar a aplicação localmente, basta abrir o arquivo `index.html` no navegador.
+
+Também é possível iniciar um servidor HTTP local com Python, executando o seguinte comando na raiz do projeto:
+
+```bash
+python3 -m http.server 8000
+```
+
+Em seguida, acesse:
+
+http://localhost:8000
+
+A reserva é uma simulação. Os dados são mantidos apenas enquanto a página está aberta, sem utilização de banco de dados, pagamentos ou armazenamento permanente.
+
+---
+
+## 📚 Documentação
+
+Os documentos abaixo registram o planejamento, o desenvolvimento, a evolução e a validação da aplicação.
+
+- [Documento de Requisitos Iniciais (DRI)](docs/DRI.md)
+- [Wireframe original](docs/wireframe.png)
+- [Wireframe revisado](docs/wireframe-revisado.png)
 - [Planejamento JavaScript](docs/planejamentojs.md)
-- [Relatório de testes](docs/relatorio-testes.md)
+- [Relatório de Validação e Testes](docs/relatorio-testes.md)
 
-### Publicação no GitHub Pages
+---
 
-No repositório, acessar Settings → Pages → Deploy from a branch, selecionar `main` e `/ (root)` e salvar. Após a publicação, abrir o endereço informado pelo GitHub, executar os testes finais e confirmar o link acima.
+<div align="center">
+
+**CineMaranguape — Desenvolvimento WEB I**
+
+Instituto Federal do Ceará — Campus Maranguape | 2026
+
+</div>
