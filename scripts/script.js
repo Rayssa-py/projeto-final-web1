@@ -9,6 +9,11 @@ const mapaAssentos = document.querySelector(".mapa-assentos");
 const mensagem = document.getElementById("mensagem-reserva");
 const listaAssentos = document.getElementById("lista-assentos");
 const quantidadeAssentos = document.getElementById("qtd-assentos");
+const tipoIngresso = document.getElementById("tipo-ingresso");
+const valorTotal = document.getElementById("valor-total");
+
+const precoInteira = 30;
+const precoMeia = 15;
 
 let filmeAtual = "";
 let salaAtual = "";
@@ -65,6 +70,17 @@ function limparMensagem() {
   mensagem.className = "mensagem";
 }
 
+function obterPrecoUnitario() {
+  if (tipoIngresso.value === "meia") {
+    return precoMeia;
+  }
+  return precoInteira;
+}
+
+function calcularTotal() {
+  return assentosSelecionados.length * obterPrecoUnitario();
+}
+
 function atualizarResumo() {
   if (assentosSelecionados.length === 0) {
     listaAssentos.textContent = "Nenhum";
@@ -75,6 +91,11 @@ function atualizarResumo() {
   if (quantidadeAssentos) {
     quantidadeAssentos.textContent = assentosSelecionados.length;
   }
+
+  valorTotal.textContent = calcularTotal().toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 }
 
 function clicarNoAssento(evento) {
@@ -106,6 +127,8 @@ function clicarNoAssento(evento) {
 }
 
 mapaAssentos.addEventListener("click", clicarNoAssento);
+
+tipoIngresso.addEventListener("change", atualizarResumo);
 
 mostrarTela("tela-catalogo");
 atualizarResumo();
