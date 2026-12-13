@@ -22,15 +22,15 @@
 
 O **CineMaranguape** é uma simulação de sistema de seleção e reserva de assentos para uma sala de cinema, executado diretamente no navegador. O projeto tem como foco aplicar boas práticas de estruturação semântica, estilização responsiva com Flexbox e manipulação dinâmica do DOM utilizando exclusivamente **HTML, CSS e JavaScript puros** (sem frameworks ou bibliotecas externas).
 
-### ✨ Funcionalidades Planejadas
+### ✨ Funcionalidades implementadas
 - [x] **RF01:** Mapa de lugares identificados individualmente por fileira e número.
 - [x] **RF02:** Seleção e desmarcação interativa de assentos disponíveis via clique.
 - [x] **RF03:** Bloqueio de seleção para assentos previamente ocupados.
-- [ ] **RF04:** Cálculo automático do valor total da reserva em tempo real.
-- [ ] **RF05:** Seleção de tipo de ingresso (Inteira / Meia-entrada) ou sessão.
-- [ ] **RF06:** Painel de resumo listando os códigos dos assentos selecionados e quantidade.
-- [ ] **RF07:** Confirmação de reserva e limpeza de seleção.
-- [ ] **RF08:** Navegação fluida entre catálogo de filmes, seleção de salas e mapa de reserva.
+- [x] **RF04:** Cálculo automático do valor total da reserva em tempo real.
+- [x] **RF05:** Seleção de tipo de ingresso (Inteira / Meia-entrada), com preço por sessão.
+- [x] **RF06:** Painel de resumo listando os códigos dos assentos selecionados e quantidade.
+- [x] **RF07:** Confirmação de reserva e limpeza de seleção.
+- [x] **RF08:** Navegação fluida entre catálogo de filmes, seleção de salas e mapa de reserva.
 ---
 
 ## 👥 Equipe e Responsabilidades
@@ -86,7 +86,7 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
   * Diferenciação visual clara entre os estados dos assentos (disponível, selecionado e ocupado).
 
 * **Leandro Willyan (`@le4ndror`) — Lógica e Interatividade JavaScript**
-  * Implementação de toda a regra de negócio e eventos de clique (`script.js` / `RT03`).
+  * Implementação de toda a regra de negócio e eventos de clique (`scripts/script.js` / `RT03`).
   * Controle de alternância de estado dos assentos, bloqueio de lugares ocupados e cálculos dinâmicos.
   * Atualização em tempo real do resumo da compra e finalização da reserva.
 
@@ -98,11 +98,34 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
 projeto-final-web1/
 ├── index.html                  # Estrutura semântica da aplicação
 ├── style.css                   # Estilização e mapa de assentos com Flexbox
-├── script.js                   # Lógica de seleção, regras e cálculos em JS
+├── scripts/
+│   └── script.js               # Lógica de seleção, regras e cálculos em JS
 ├── img/                        # Imagens e ícones do projeto
 ├── docs/                       # Documentação exigida na disciplina
 │   ├── DRI.md                  # Documento de Requisitos Iniciais
-│   ├── wireframe.png           # Esboço visual da interface
-│   ├── planejamento-js.md      # Planejamento lógico das funções JS
+│   ├── wireframe.png           # Esboço visual original
+│   ├── wireframe-revisado.png  # Esboço atualizado
+│   ├── planejamentojs.md      # Planejamento lógico das funções JS
 │   └── relatorio-testes.md     # Registro de validação e testes
 └── README.md                   # Apresentação geral do projeto
+
+```
+
+## Execução e publicação
+
+Abra `index.html` no navegador ou execute `python3 -m http.server 8000` na raiz e acesse `http://localhost:8000`.
+
+Endereço previsto do GitHub Pages: https://rayssa-py.github.io/projeto-final-web1/ (publicação a confirmar pela equipe).
+
+A reserva é uma simulação: os dados são mantidos apenas enquanto a página está aberta.
+
+## Documentação
+
+- [DRI](docs/DRI.md)
+- [Wireframe original](docs/wireframe.png) e [revisado](docs/wireframe-revisado.png)
+- [Planejamento JavaScript](docs/planejamentojs.md)
+- [Relatório de testes](docs/relatorio-testes.md)
+
+### Publicação no GitHub Pages
+
+No repositório, acessar Settings → Pages → Deploy from a branch, selecionar `main` e `/ (root)` e salvar. Após a publicação, abrir o endereço informado pelo GitHub, executar os testes finais e confirmar o link acima.
