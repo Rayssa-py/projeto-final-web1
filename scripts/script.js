@@ -128,6 +128,7 @@ function prepararMapa() {
     }
   }
 
+  tipoIngresso.value = "inteira";
   assentosSelecionados = [];
   atualizarResumo();
   limparMensagem();
