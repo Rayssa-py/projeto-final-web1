@@ -22,9 +22,24 @@ let assentosSelecionados = [];
 let ocupadosPorSessao = {};
 let ocupadosIniciais = [];
 
+const avisoLeitor = document.createElement("div");
+avisoLeitor.setAttribute("aria-live", "polite");
+avisoLeitor.style.position = "absolute";
+avisoLeitor.style.width = "1px";
+avisoLeitor.style.height = "1px";
+avisoLeitor.style.overflow = "hidden";
+avisoLeitor.style.clip = "rect(0 0 0 0)";
+document.body.appendChild(avisoLeitor);
+
+mapaAssentos.setAttribute("role", "group");
+mapaAssentos.setAttribute("aria-label", "Mapa de assentos");
+
 for (let i = 0; i < assentos.length; i++) {
   if (assentos[i].classList.contains("ocupado")) {
     ocupadosIniciais.push(assentos[i].dataset.assento);
+    definirEstado(assentos[i], "ocupado");
+  } else {
+    definirEstado(assentos[i], "livre");
   }
 }
 
@@ -41,8 +56,17 @@ function mostrarTela(idTela) {
 }
 
 function exibirMensagem(texto, tipo) {
+  if (tipo === "erro") {
+    mensagem.setAttribute("role", "alert");
+  } else {
+    mensagem.setAttribute("role", "status");
+  }
   mensagem.textContent = texto;
   mensagem.className = "mensagem " + tipo;
+}
+
+function anunciar(texto) {
+  avisoLeitor.textContent = texto;
 }
 
 function limparMensagem() {
@@ -53,6 +77,8 @@ function limparMensagem() {
 function definirEstado(assento, estado) {
   assento.classList.remove("livre", "selecionado", "ocupado");
   assento.classList.add(estado);
+  assento.setAttribute("aria-label", "Assento " + assento.dataset.assento + ", " + estado);
+  assento.setAttribute("aria-disabled", estado === "ocupado");
 }
 
 function obterSessao() {
@@ -133,6 +159,17 @@ function clicarNoAssento(evento) {
   assentosSelecionados.sort();
   limparMensagem();
   atualizarResumo();
+
+  if (assento.classList.contains("selecionado")) {
+    anunciar("Assento " + codigo + " selecionado. Total: R$ " + valorTotal.textContent);
+  } else {
+    anunciar("Assento " + codigo + " desmarcado. Total: R$ " + valorTotal.textContent);
+  }
+}
+
+function mudarTipoIngresso() {
+  atualizarResumo();
+  anunciar("Total: R$ " + valorTotal.textContent);
 }
 
 function limparSelecao() {
@@ -197,7 +234,7 @@ botaoVoltarSalas.addEventListener("click", function () {
 });
 
 mapaAssentos.addEventListener("click", clicarNoAssento);
-tipoIngresso.addEventListener("change", atualizarResumo);
+tipoIngresso.addEventListener("change", mudarTipoIngresso);
 botaoLimpar.addEventListener("click", limparSelecao);
 botaoConfirmar.addEventListener("click", confirmarReserva);
 
