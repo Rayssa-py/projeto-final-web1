@@ -1,99 +1,184 @@
-# Relatório de validação e testes
+# Relatório de Validação e Testes
 
-**Aplicação:** CineMaranguape
-**Data:** 13/12/2026 — revisão proposta
+**Aplicação:** CineMaranguape — Sistema Web de Seleção e Reserva de Lugares
 
-Testes automatizados executados pelo assistente em Chromium local, usando HTML, CSS, JS e imagens da versão revisada do ZIP incorporados em uma página de teste (navegação local bloqueada pelo ambiente). Não representam testes realizados pelos integrantes. A equipe deve repetir os testes, registrar seus próprios resultados e confirmar a publicação.
+**Data da última atualização:** 13/12/2026
 
-## 1. Registro dos testes
+**Responsável pela validação:** Rayssa Emelly (`@Rayssa-py`)
 
-| ID | RF/RT | Data | Procedimento | Esperado | Obtido | Situação | Responsável |
+**Ambiente de validação:** Navegador web e aplicação publicada no GitHub Pages.
+
+**Endereço da aplicação:** https://rayssa-py.github.io/projeto-final-web1/
+
+## 1. Objetivo
+
+Este relatório tem como objetivo registrar a validação dos requisitos funcionais e técnicos definidos no Documento de Requisitos Iniciais (DRI), verificando se o comportamento da aplicação corresponde ao planejamento realizado pela equipe.
+
+Os testes abrangem a seleção e desmarcação de assentos, o bloqueio de lugares ocupados, os cálculos dos valores das reservas, a atualização do painel de resumo, a confirmação de reservas e a navegação entre as telas.
+
+Também são consideradas situações inesperadas e limites de utilização, com o objetivo de verificar a consistência da aplicação.
+
+---
+
+## 2. Registro dos testes da equipe
+
+### Classificação dos resultados
+
+- **Aprovado:** o resultado obtido corresponde ao esperado.
+- **Reprovado:** o resultado obtido apresenta divergências em relação ao esperado.
+- **Não executado:** o teste ainda não foi realizado na versão atual da aplicação.
+
+### Testes funcionais
+
+| ID | RF | Data | Procedimento | Resultado esperado | Resultado obtido | Situação | Responsável |
 |---|---|---|---|---|---|---|---|
-| T01 | RF08 | 13/12/2026 | Abrir página | Somente catálogo visível e três imagens carregadas | Somente catálogo visível e três imagens carregadas | Aprovado | Assistente (automação local) |
-| T02 | RF01 | 13/12/2026 | Abrir primeira sessão | 40 códigos únicos, cinco ocupados | 40 códigos únicos, cinco ocupados | Aprovado | Assistente (automação local) |
-| T03 | RF02 | 13/12/2026 | Selecionar A1 | A1 selecionado | A1 selecionado | Aprovado | Assistente (automação local) |
-| T04 | RF02 | 13/12/2026 | Desmarcar A1 | A1 livre | A1 livre | Aprovado | Assistente (automação local) |
-| T05 | RF03 | 13/12/2026 | Clicar A8 ocupado | A8 ocupado, quantidade zero e aviso | A8 ocupado, quantidade zero e aviso | Aprovado | Assistente (automação local) |
-| T06 | RF04/RF06 | 13/12/2026 | Selecionar A1 e A2 | Lista A1, A2; quantidade 2; total 56,00 | Lista A1, A2; quantidade 2; total 56,00 | Aprovado | Assistente (automação local) |
-| T07 | RF05 | 13/12/2026 | Trocar para meia | Total 28,00 | Total 28,00 | Aprovado | Assistente (automação local) |
-| T08 | RF07 | 13/12/2026 | Confirmar reserva | A1 e A2 ocupados, total zero e mensagem de sucesso | A1 e A2 ocupados, total zero e mensagem de sucesso | Aprovado | Assistente (automação local) |
-| T09 | RF07 | 13/12/2026 | Confirmar novamente sem seleção (limite) | Aviso e assentos continuam ocupados | Aviso e assentos continuam ocupados | Aprovado | Assistente (automação local) |
-| T10 | RF02 | 13/12/2026 | Clicar dez vezes em B1 (limite) | B1 livre e quantidade zero | B1 livre e quantidade zero | Aprovado | Assistente (automação local) |
-| T11 | RF07 | 13/12/2026 | Limpar seleção | B1 livre, A1 ocupado, resumo zerado | B1 livre, A1 ocupado, resumo zerado | Aprovado | Assistente (automação local) |
-| T12 | RF08 | 13/12/2026 | Trocar de sala | A1 e B1 livres, sessão 21:15 e ingresso inteira | A1 e B1 livres, sessão 21:15 e ingresso inteira | Aprovado | Assistente (automação local) |
-| T13 | RF04 | 13/12/2026 | Selecionar na sala 02 | Total 36,00 | Total 36,00 | Aprovado | Assistente (automação local) |
-| T14 | RF08 | 13/12/2026 | Retornar à primeira sala | A1 ocupado e B1 livre | A1 ocupado e B1 livre | Aprovado | Assistente (automação local) |
-| T15 | RF08 | 13/12/2026 | Escolher outro filme | A1 livre e filme Operação Natal | A1 livre e filme Operação Natal | Aprovado | Assistente (automação local) |
-| T16 | RT02 | 13/12/2026 | Abrir reserva com largura 320 | Sem rolagem horizontal da página e assentos visíveis | Sem rolagem horizontal da página e assentos visíveis | Aprovado | Assistente (automação local) |
-| T17 | RT02 | 13/12/2026 | Abrir reserva com largura 375 | Sem rolagem horizontal da página e assentos visíveis | Sem rolagem horizontal da página e assentos visíveis | Aprovado | Assistente (automação local) |
-| T18 | RT02 | 13/12/2026 | Abrir reserva com largura 768 | Sem rolagem horizontal da página e assentos visíveis | Sem rolagem horizontal da página e assentos visíveis | Aprovado | Assistente (automação local) |
-| T19 | RT02 | 13/12/2026 | Abrir reserva com largura 1280 | Sem rolagem horizontal da página e assentos visíveis | Sem rolagem horizontal da página e assentos visíveis | Aprovado | Assistente (automação local) |
-| T20 | RT03 | 13/12/2026 | Verificar erros JavaScript durante os testes | Nenhum erro de execução | Nenhum erro de execução | Aprovado | Assistente (automação local) |
+| T01 | RF08 | — | Abrir a aplicação. | Exibir o catálogo inicial com os três filmes e suas respectivas imagens. | — | Não executado | — |
+| T02 | RF01 | — | Selecionar um filme e acessar a primeira sessão. | Exibir 40 assentos identificados individualmente de A1 a E8, sem identificações duplicadas. | — | Não executado | — |
+| T03 | RF02 | — | Clicar no assento disponível A1. | O assento passa para o estado selecionado e altera sua cor para laranja. | — | Não executado | — |
+| T04 | RF02 | — | Clicar novamente no assento A1. | O assento retorna ao estado disponível, identificado pela cor verde. | — | Não executado | — |
+| T05 | RF03 | — | Clicar em um assento previamente ocupado. | O assento permanece ocupado e não é incluído na seleção. | — | Não executado | — |
+| T06 | RF04 | — | Selecionar A1 e A2 na Sala 01 com ingresso inteira. | Exibir o valor total de R$ 56,00. | — | Não executado | — |
+| T07 | RF05 | — | Alterar o tipo de ingresso para meia-entrada, mantendo dois assentos selecionados na Sala 01. | Atualizar o valor total para R$ 28,00. | — | Não executado | — |
+| T08 | RF06 | — | Selecionar dois assentos disponíveis. | Exibir os códigos dos dois assentos e a quantidade total igual a 2 no painel de resumo. | — | Não executado | — |
+| T09 | RF07 | — | Confirmar a reserva dos assentos selecionados. | Alterar os assentos selecionados para ocupados, reiniciar o resumo e exibir uma mensagem de confirmação. | — | Não executado | — |
+| T10 | RF07 | — | Tentar confirmar uma reserva sem selecionar assentos. | Impedir a confirmação e apresentar uma mensagem de aviso. | — | Não executado | — |
+| T11 | RF02 | — | Clicar dez vezes consecutivas em um assento inicialmente disponível. | O assento retorna ao estado disponível, sem duplicações na seleção. | — | Não executado | — |
+| T12 | RF07 | — | Selecionar assentos disponíveis e clicar em "Limpar Seleção". | Os assentos selecionados retornam ao estado disponível, os ocupados permanecem inalterados e o resumo é reiniciado. | — | Não executado | — |
+| T13 | RF05/RF08 | — | Selecionar meia-entrada, retornar à seleção de salas e acessar outra sessão. | A nova sessão é exibida com o tipo de ingresso reiniciado para inteira e sem a seleção anterior. | — | Não executado | — |
+| T14 | RF04/RF05 | — | Selecionar um assento na Sala 02 com ingresso inteira. | Exibir o valor total de R$ 36,00. | — | Não executado | — |
+| T15 | RF05 | — | Alterar o ingresso da Sala 02 para meia-entrada. | Atualizar o valor total de um assento para R$ 18,00. | — | Não executado | — |
+| T16 | RF07/RF08 | — | Confirmar uma reserva, acessar outra sessão e retornar à sessão anterior. | Os assentos reservados permanecem ocupados na sessão correspondente durante a execução da aplicação. | — | Não executado | — |
+| T17 | RF08 | — | Retornar ao catálogo e selecionar outro filme. | Exibir as informações do novo filme e permitir a seleção de sua sessão. | — | Não executado | — |
 
-## 2. Problemas e correções
+### Testes técnicos e complementares
 
-Os problemas abaixo foram identificados por inspeção dos arquivos originais. Não são resultados inventados de testes reprovados.
+| ID | RF/RT | Data | Procedimento | Resultado esperado | Resultado obtido | Situação | Responsável |
+|---|---|---|---|---|---|---|---|
+| T18 | RT01 | — | Inspecionar a estrutura do arquivo HTML. | Identificar a utilização de tags semânticas na organização da página. | — | Não executado | — |
+| T19 | RT02 | — | Inspecionar o CSS responsável pela organização do mapa de assentos. | Identificar a utilização de Flexbox na organização das fileiras e dos lugares. | — | Não executado | — |
+| T20 | RT03 | — | Inspecionar o JavaScript e verificar o console do navegador durante a utilização da aplicação. | Identificar a utilização de JavaScript puro e ausência de erros de execução durante os testes. | — | Não executado | — |
+| T21 | Layout | — | Navegar entre as telas do catálogo, seleção de salas e reserva. | O rodapé permanece após o conteúdo, sem sobreposição dos elementos da interface. | — | Não executado | — |
+| T22 | Publicação | — | Acessar a aplicação pelo GitHub Pages e realizar uma reserva simulada. | Carregar corretamente as imagens, os estilos e as funcionalidades JavaScript. | — | Não executado | — |
 
-| Teste | Problema | Causa | Correção | Commit |
-|---|---|---|---|---|
-| T06 | Quantidade ausente no resumo | Elemento `qtd-assentos` inexistente | Incluído no HTML | Pendente de registro |
-| T16–T19 | Risco de layout apertado em telas pequenas | Estilos sem ajustes específicos suficientes | Ajustes responsivos no CSS | Pendente de registro |
-| T21 | Rodapé acima da parte inferior da janela quando há pouco conteúdo | Layout sem distribuição vertical da altura disponível | Flexbox no body e expansão do conteúdo principal | Pendente de registro |
-| — | Divergências entre DRI e aplicação | Preços e cores desatualizados | Documentação alinhada ao código | Pendente de registro |
+### Situações inesperadas e limites
 
-## 3. Reexecução dos testes
+Os testes T10 e T11 foram definidos para verificar situações de utilização que podem comprometer a consistência da aplicação:
+
+- T10: tentativa de confirmar uma reserva sem selecionar assentos.
+- T11: realização de cliques consecutivos no mesmo assento.
+
+Esses testes verificam se a aplicação impede operações inválidas e mantém corretamente os estados dos lugares.
+
+---
+
+## 3. Problemas identificados e correções
+
+Durante a revisão dos arquivos e da documentação, foram identificados pontos de integração e melhorias necessárias.
+
+As observações abaixo foram obtidas por inspeção dos arquivos do projeto. Elas não substituem os resultados dos testes executados no navegador.
+
+| Teste relacionado | Problema identificado | Causa | Correção ou encaminhamento | Situação da correção | Commit |
+|---|---|---|---|---|---|
+| T08 | Ausência da quantidade de assentos no painel de resumo. | O elemento `qtd-assentos`, utilizado pelo JavaScript, ainda não estava presente no HTML analisado. | Integrar o elemento correspondente ao painel de resumo. | Pendente | — |
+| T13 | Possibilidade de manter o tipo de ingresso selecionado anteriormente ao acessar outra sessão. | O tipo de ingresso não era reiniciado na preparação do mapa. | Reinício do tipo de ingresso para inteira ao acessar uma sessão. | Implementada, aguardando teste | A registrar |
+| T12/T13 | Necessidade de manter a seleção visual e lógica consistentes ao retornar da tela de reserva. | A limpeza da seleção não reutilizava integralmente a função responsável por esse comportamento. | Reutilização da função de limpeza da seleção na navegação de retorno. | Implementada, aguardando teste | A registrar |
+| T21 | Posicionamento inadequado do rodapé em páginas com pouco conteúdo. | Ausência de distribuição vertical da altura disponível. | Organização do layout utilizando Flexbox e expansão do conteúdo principal. | Implementada, aguardando teste | A registrar |
+| — | Divergências entre os preços e as cores registrados na documentação e na implementação. | Documentação desatualizada em relação ao código. | Revisão do DRI e do README conforme os valores e estados utilizados na aplicação. | Corrigida na documentação | A registrar |
+
+Os identificadores dos commits deverão ser preenchidos conforme o histórico real do repositório.
+
+### Melhorias complementares realizadas
+
+Além das correções identificadas, a equipe realizou melhorias na interface e na lógica da aplicação:
+
+- Refinamento da representação visual dos assentos e da legenda.
+- Ajustes na apresentação das telas e das mensagens.
+- Inclusão de atributos de acessibilidade nos assentos.
+- Atualização do planejamento JavaScript.
+- Revisão do wireframe e dos documentos do projeto.
+
+Essas melhorias complementam os requisitos existentes e não representam novos requisitos obrigatórios.
+
+---
+
+## 4. Reexecução dos testes
+
+Após a implementação das correções, os testes correspondentes deverão ser executados novamente para verificar se os problemas foram resolvidos e se as alterações não prejudicaram outras funcionalidades.
 
 | Teste | Data | Resultado após correção | Situação |
 |---|---|---|---|
-| T06 | 13/12/2026 | Contador, lista e total corretos na revisão automatizada anterior | Aprovado na revisão anterior |
-| T16–T19 | 13/12/2026 | Sem rolagem horizontal da página na revisão automatizada anterior | Aprovado na revisão anterior |
-| T21 | — | Verificar rodapé na parte inferior em páginas curtas e ausência de sobreposição em páginas longas | Não executado |
+| T08 | — | Aguardando integração do contador de assentos no HTML e execução do teste. | Não executado |
+| T12 | — | Aguardando validação da limpeza da seleção. | Não executado |
+| T13 | — | Aguardando validação do reinício do tipo de ingresso e da limpeza da seleção ao trocar de sessão. | Não executado |
+| T21 | — | Aguardando validação do posicionamento do rodapé. | Não executado |
 
-Os resultados automatizados acima correspondem à revisão anterior ao último ajuste do rodapé. A versão final precisa ser validada novamente.
+### Histórico da validação preliminar
 
-## 4. Validação final pela equipe
+Em 13/12/2026, foram realizadas verificações automatizadas com auxílio de inteligência artificial em uma versão revisada do projeto.
 
-Executar os procedimentos da seção 1 na versão final, preferencialmente no GitHub Pages. Registrar o resultado observado, a data e o nome de quem efetivamente executou cada teste. Não marcar como aprovado antes da execução.
+Essas verificações auxiliaram na identificação de possíveis problemas de integração e na elaboração dos procedimentos de teste.
 
-| ID | RF/RT | Data | Procedimento | Esperado | Obtido | Situação | Responsável |
-|---|---|---|---|---|---|---|---|
-| T01 | RF08 | — | Abrir página | Somente catálogo visível e três imagens carregadas | — | Não executado pela equipe | — |
-| T02 | RF01 | — | Abrir primeira sessão | 40 códigos únicos, cinco ocupados | — | Não executado pela equipe | — |
-| T03 | RF02 | — | Selecionar A1 | A1 selecionado | — | Não executado pela equipe | — |
-| T04 | RF02 | — | Desmarcar A1 | A1 livre | — | Não executado pela equipe | — |
-| T05 | RF03 | — | Clicar A8 ocupado | A8 ocupado, quantidade zero e aviso | — | Não executado pela equipe | — |
-| T06 | RF04/RF06 | — | Selecionar A1 e A2 | Lista A1, A2; quantidade 2; total 56,00 | — | Não executado pela equipe | — |
-| T07 | RF05 | — | Trocar para meia | Total 28,00 | — | Não executado pela equipe | — |
-| T08 | RF07 | — | Confirmar reserva | A1 e A2 ocupados, total zero e mensagem de sucesso | — | Não executado pela equipe | — |
-| T09 | RF07 | — | Confirmar novamente sem seleção (limite) | Aviso e assentos continuam ocupados | — | Não executado pela equipe | — |
-| T10 | RF02 | — | Clicar dez vezes em B1 (limite) | B1 livre e quantidade zero | — | Não executado pela equipe | — |
-| T11 | RF07 | — | Limpar seleção | B1 livre, A1 ocupado, resumo zerado | — | Não executado pela equipe | — |
-| T12 | RF08 | — | Trocar de sala | A1 e B1 livres, sessão 21:15 e ingresso inteira | — | Não executado pela equipe | — |
-| T13 | RF04 | — | Selecionar na sala 02 | Total 36,00 | — | Não executado pela equipe | — |
-| T14 | RF08 | — | Retornar à primeira sala | A1 ocupado e B1 livre | — | Não executado pela equipe | — |
-| T15 | RF08 | — | Escolher outro filme | A1 livre e filme Operação Natal | — | Não executado pela equipe | — |
-| T16 | RT02 | — | Abrir reserva com largura 320 | Sem rolagem horizontal da página e assentos visíveis | — | Não executado pela equipe | — |
-| T17 | RT02 | — | Abrir reserva com largura 375 | Sem rolagem horizontal da página e assentos visíveis | — | Não executado pela equipe | — |
-| T18 | RT02 | — | Abrir reserva com largura 768 | Sem rolagem horizontal da página e assentos visíveis | — | Não executado pela equipe | — |
-| T19 | RT02 | — | Abrir reserva com largura 1280 | Sem rolagem horizontal da página e assentos visíveis | — | Não executado pela equipe | — |
-| T20 | RT03 | — | Verificar erros JavaScript durante os testes | Nenhum erro de execução | — | Não executado pela equipe | — |
-| T21 | Layout | — | Abrir catálogo e reserva em diferentes alturas de janela | Rodapé no fim da janela ou após o conteúdo, sem sobreposição | — | Não executado | — |
-| T22 | Publicação | — | Abrir endereço público e realizar uma reserva | Imagens, CSS e JS carregam e reserva funciona | — | Não executado | — |
+Como a versão utilizada nessas verificações não corresponde integralmente à versão atual do repositório, seus resultados não foram considerados como aprovação definitiva dos requisitos pela equipe.
 
-## 5. Conclusão
+A validação final deverá considerar os resultados efetivamente observados na aplicação entregue.
 
-### Dificuldades técnicas identificadas
-A integração entre HTML, CSS e JavaScript exige que os identificadores dos elementos correspondam aos seletores utilizados no código. Também é necessário manter os estados dos assentos e os valores do resumo consistentes durante a navegação entre sessões.
+---
 
-### Problemas identificados e corrigidos
-A revisão corrigiu a ausência do contador de assentos, divergências de preços e cores na documentação, ajustes de responsividade e o posicionamento do rodapé. Os resultados da revisão automatizada anterior estão registrados neste relatório; a validação final permanece pendente.
+## 5. Conclusão da equipe
 
-### Limitações
-A aplicação é uma simulação no navegador. As reservas não persistem após recarregar a página e não há pagamento, autenticação ou banco de dados, conforme o escopo do trabalho. A publicação e o último ajuste visual ainda precisam ser testados.
+### 5.1. Principais dificuldades identificadas
 
-### Aprendizados
-O projeto demonstra a integração de HTML semântico, Flexbox, eventos JavaScript, manipulação do DOM, condicionais e atualização dinâmica de informações. Também demonstra a importância de relacionar requisitos, implementação e testes. A equipe deve complementar esta conclusão com os aprendizados e dificuldades que efetivamente vivenciou.
+A integração entre HTML, CSS e JavaScript exige que os identificadores e as classes dos elementos correspondam aos seletores utilizados no código.
 
-## 6. Publicação
+Também foi identificada a necessidade de manter os estados dos assentos, os valores dos ingressos e as informações do painel de resumo consistentes durante a navegação entre as sessões.
 
-Endereço previsto: https://rayssa-py.github.io/projeto-final-web1/ . Status: a confirmar pela equipe. Após publicar, executar T22 e atualizar o README.
+### 5.2. Problemas identificados e correções
+
+Durante o desenvolvimento, foram identificadas divergências entre a documentação e a implementação, além de pontos relacionados à organização do rodapé e à manutenção dos estados da aplicação.
+
+Foram realizadas revisões no DRI, no README, no wireframe, no CSS e no JavaScript.
+
+Entre as melhorias implementadas estão o reinício do tipo de ingresso ao acessar uma sessão, a reutilização da função de limpeza da seleção e a organização vertical da interface.
+
+A validação dessas alterações deverá ser concluída por meio dos testes registrados neste relatório.
+
+### 5.3. Limitações da aplicação
+
+O CineMaranguape funciona como uma simulação executada diretamente no navegador.
+
+As reservas são mantidas temporariamente durante a execução da aplicação e não persistem após o recarregamento da página.
+
+Não são utilizados sistemas de pagamento, autenticação, banco de dados ou armazenamento permanente, conforme o escopo definido para o trabalho.
+
+Na versão analisada, a exibição da quantidade de assentos selecionados ainda depende da integração do elemento correspondente no HTML.
+
+### 5.4. Aprendizados
+
+O desenvolvimento do projeto envolve a aplicação dos conhecimentos estudados durante a disciplina, incluindo:
+
+- Estruturação de páginas com HTML semântico.
+- Organização de elementos utilizando Flexbox.
+- Manipulação do DOM com JavaScript.
+- Utilização de funções, condicionais, eventos e estruturas de dados.
+- Atualização dinâmica de informações.
+- Integração entre diferentes arquivos e responsabilidades.
+- Organização e versionamento de arquivos com Git e GitHub.
+- Relação entre requisitos, planejamento, implementação e testes.
+
+A conclusão definitiva deverá ser complementada com os resultados dos testes e os aprendizados efetivamente observados pela equipe.
+
+---
+
+## 6. Publicação da aplicação
+
+**Plataforma:** GitHub Pages
+
+**Status da publicação:** Publicado.
+
+**Endereço oficial:**
+
+https://rayssa-py.github.io/projeto-final-web1/
+
+A publicação foi confirmada pelo GitHub. A validação do funcionamento completo da aplicação publicada será registrada no teste T22.
+
+O endereço da aplicação também está disponível no README do repositório.
