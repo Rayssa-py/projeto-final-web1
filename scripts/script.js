@@ -11,6 +11,7 @@ const listaAssentos = document.getElementById("lista-assentos");
 const quantidadeAssentos = document.getElementById("qtd-assentos");
 const tipoIngresso = document.getElementById("tipo-ingresso");
 const valorTotal = document.getElementById("valor-total");
+const botaoLimpar = document.getElementById("btn-limpar");
 
 const precoInteira = 30;
 const precoMeia = 15;
@@ -126,7 +127,19 @@ function clicarNoAssento(evento) {
   atualizarResumo();
 }
 
+function limparSelecao() {
+  for (let i = 0; i < assentosSelecionados.length; i++) {
+    let assento = mapaAssentos.querySelector('[data-assento="' + assentosSelecionados[i] + '"]');
+    definirEstado(assento, "livre");
+  }
+
+  assentosSelecionados = [];
+  atualizarResumo();
+  exibirMensagem("Seleção limpa.", "sucesso");
+}
+
 mapaAssentos.addEventListener("click", clicarNoAssento);
+botaoLimpar.addEventListener("click", limparSelecao);
 
 tipoIngresso.addEventListener("change", atualizarResumo);
 
