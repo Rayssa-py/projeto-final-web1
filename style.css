@@ -6,7 +6,7 @@ body {
 }
 
 .oculta {
-  display: none;
+  display: none !important;
 }
 
 .cabecalho {
@@ -243,6 +243,26 @@ button {
   color: white;
   border: 1px solid gray;
   border-radius: 5px;
+}
+
+.mensagem {
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.mensagem.sucesso {
+  background-color: darkgreen;
+  color: white;
+  border: 1px solid green;
+}
+
+.mensagem.erro {
+  background-color: darkred;
+  color: white;
+  border: 1px solid red;
 }
 
 .rodape {
