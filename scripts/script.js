@@ -6,13 +6,14 @@ const botaoVoltarSalas = document.getElementById("btn-voltar-salas");
 const tituloFilme = document.getElementById("titulo-filme-selecionado");
 const infoSessao = document.getElementById("info-sessao-atual");
 const mapaAssentos = document.querySelector(".mapa-assentos");
-const mensagem = document.getElementById("mensagem-reserva");
+const assentos = document.querySelectorAll(".assento");
 const listaAssentos = document.getElementById("lista-assentos");
 const quantidadeAssentos = document.getElementById("qtd-assentos");
 const tipoIngresso = document.getElementById("tipo-ingresso");
 const valorTotal = document.getElementById("valor-total");
-const botaoLimpar = document.getElementById("btn-limpar");
+const mensagem = document.getElementById("mensagem-reserva");
 const botaoConfirmar = document.getElementById("btn-confirmar");
+const botaoLimpar = document.getElementById("btn-limpar");
 
 const precoInteira = 30;
 const precoMeia = 15;
@@ -20,6 +21,14 @@ const precoMeia = 15;
 let filmeAtual = "";
 let salaAtual = "";
 let assentosSelecionados = [];
+let ocupadosPorSessao = {};
+let ocupadosIniciais = [];
+
+for (let i = 0; i < assentos.length; i++) {
+  if (assentos[i].classList.contains("ocupado")) {
+    ocupadosIniciais.push(assentos[i].dataset.assento);
+  }
+}
 
 function mostrarTela(idTela) {
   for (let i = 0; i < telas.length; i++) {
@@ -33,35 +42,6 @@ function mostrarTela(idTela) {
   }
 }
 
-for (let i = 0; i < botoesVerSalas.length; i++) {
-  botoesVerSalas[i].addEventListener("click", function () {
-    filmeAtual = botoesVerSalas[i].dataset.filme;
-    tituloFilme.textContent = filmeAtual;
-    mostrarTela("tela-salas");
-  });
-}
-
-for (let i = 0; i < botoesSala.length; i++) {
-  botoesSala[i].addEventListener("click", function () {
-    salaAtual = botoesSala[i].dataset.sala;
-    infoSessao.textContent = filmeAtual + " • " + salaAtual;
-    mostrarTela("tela-reserva");
-  });
-}
-
-botaoVoltarCatalogo.addEventListener("click", function () {
-  mostrarTela("tela-catalogo");
-});
-
-botaoVoltarSalas.addEventListener("click", function () {
-  mostrarTela("tela-salas");
-});
-
-function definirEstado(assento, estado) {
-  assento.classList.remove("livre", "selecionado", "ocupado");
-  assento.classList.add(estado);
-}
-
 function exibirMensagem(texto, tipo) {
   mensagem.textContent = texto;
   mensagem.className = "mensagem " + tipo;
@@ -70,6 +50,15 @@ function exibirMensagem(texto, tipo) {
 function limparMensagem() {
   mensagem.textContent = "";
   mensagem.className = "mensagem";
+}
+
+function definirEstado(assento, estado) {
+  assento.classList.remove("livre", "selecionado", "ocupado");
+  assento.classList.add(estado);
+}
+
+function obterSessao() {
+  return filmeAtual + " - " + salaAtual;
 }
 
 function obterPrecoUnitario() {
@@ -98,6 +87,26 @@ function atualizarResumo() {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
+}
+
+function prepararMapa() {
+  let sessao = obterSessao();
+
+  if (ocupadosPorSessao[sessao] === undefined) {
+    ocupadosPorSessao[sessao] = ocupadosIniciais.slice();
+  }
+
+  for (let i = 0; i < assentos.length; i++) {
+    if (ocupadosPorSessao[sessao].includes(assentos[i].dataset.assento)) {
+      definirEstado(assentos[i], "ocupado");
+    } else {
+      definirEstado(assentos[i], "livre");
+    }
+  }
+
+  assentosSelecionados = [];
+  atualizarResumo();
+  limparMensagem();
 }
 
 function clicarNoAssento(evento) {
@@ -147,10 +156,12 @@ function confirmarReserva() {
 
   let lista = assentosSelecionados.join(", ");
   let total = valorTotal.textContent;
+  let sessao = obterSessao();
 
   for (let i = 0; i < assentosSelecionados.length; i++) {
     let assento = mapaAssentos.querySelector('[data-assento="' + assentosSelecionados[i] + '"]');
     definirEstado(assento, "ocupado");
+    ocupadosPorSessao[sessao].push(assentosSelecionados[i]);
   }
 
   assentosSelecionados = [];
@@ -158,11 +169,38 @@ function confirmarReserva() {
   exibirMensagem("Reserva confirmada! Assentos: " + lista + ". Total: R$ " + total + ".", "sucesso");
 }
 
-mapaAssentos.addEventListener("click", clicarNoAssento);
-botaoConfirmar.addEventListener("click", confirmarReserva);
-botaoLimpar.addEventListener("click", limparSelecao);
+for (let i = 0; i < botoesVerSalas.length; i++) {
+  botoesVerSalas[i].addEventListener("click", function () {
+    filmeAtual = botoesVerSalas[i].dataset.filme;
+    tituloFilme.textContent = filmeAtual;
+    mostrarTela("tela-salas");
+  });
+}
 
+for (let i = 0; i < botoesSala.length; i++) {
+  botoesSala[i].addEventListener("click", function () {
+    salaAtual = botoesSala[i].dataset.sala;
+    infoSessao.textContent = filmeAtual + " • " + salaAtual;
+    prepararMapa();
+    mostrarTela("tela-reserva");
+  });
+}
+
+botaoVoltarCatalogo.addEventListener("click", function () {
+  mostrarTela("tela-catalogo");
+});
+
+botaoVoltarSalas.addEventListener("click", function () {
+  assentosSelecionados = [];
+  atualizarResumo();
+  limparMensagem();
+  mostrarTela("tela-salas");
+});
+
+mapaAssentos.addEventListener("click", clicarNoAssento);
 tipoIngresso.addEventListener("change", atualizarResumo);
+botaoLimpar.addEventListener("click", limparSelecao);
+botaoConfirmar.addEventListener("click", confirmarReserva);
 
 mostrarTela("tela-catalogo");
 atualizarResumo();
