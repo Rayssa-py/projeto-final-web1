@@ -169,8 +169,12 @@ button {
   height: 38px;
   margin: 3px;
   padding: 0;
-  border-radius: 5px;
+  border-radius: 10px 10px 3px 3px;
   font-weight: bold;
+}
+
+.assento.livre {
+  border-bottom: 5px solid darkgreen;
 }
 
 .assento.livre,
@@ -183,10 +187,18 @@ button {
   background-color: darkgreen;
 }
 
+.assento.selecionado {
+  border-bottom: 5px solid darkorange;
+}
+
 .assento.selecionado,
 .cor.selecionado {
   background-color: orange;
   color: black;
+}
+
+.assento.ocupado {
+  border-bottom: 5px solid black;
 }
 
 .assento.ocupado,
@@ -216,6 +228,7 @@ button {
   height: 15px;
   margin-right: 5px;
   border: 1px solid gray;
+  border-radius: 5px 5px 2px 2px;
 }
 
 .painel-resumo {
