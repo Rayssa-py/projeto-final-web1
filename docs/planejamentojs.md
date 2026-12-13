@@ -102,6 +102,9 @@ Cada etapa deve ter commit próprio, citando o RF na mensagem (ex.: `Implementa 
 | 09/12/2026 | Todos | Primeira versão do planejamento | Cumprir a etapa de planejamento antes da implementação |
 | 09/12/2026 | RF04, RF05 | Preços fixos (inteira R$ 30,00 e meia R$ 15,00) para todas as salas, em vez de preço por sala | Manter coerência com o DRI |
 | 09/12/2026 | RF04, RF05 | Volta o preço por sala (R$ 28,00 e R$ 36,00 na inteira) e a meia passa a ser 50% da inteira (versão 1.1.0) | O HTML já mostra os preços de cada sala e o total precisa ser igual ao que aparece nos botões |
+| 13/12/2026 | RF02, RF03 | Inclui rótulos e avisos de acessibilidade nos assentos (versão 1.2.0) | Permitir que leitores de tela identifiquem o estado de cada assento |
+| 13/12/2026 | RF05, RF08 | Ao entrar em uma sessão, o tipo de ingresso volta para inteira (versão 1.3.0). Na função `prepararMapa`, o valor do select recebe `"inteira"` antes de atualizar o resumo | Evitar que a escolha "meia" da sessão anterior continue valendo na nova sessão e altere o total sem o usuário perceber |
+| 13/12/2026 | RF07, RF08 | No botão "Voltar" da tela de reserva, chamar a função `limparSelecao` em vez de só esvaziar o array (versão 1.4.0) | Antes, a seleção era apagada só na lógica e os assentos podiam continuar marcados na tela. Reaproveitar a função evita código repetido |
 
 ---
 
@@ -131,3 +134,25 @@ Registrar no `relatorio-testes.md` (sem marcar como aprovado antes de executar):
 * Reservar na Sala 01 e abrir a Sala 02: os assentos reservados não aparecem como ocupados lá.
 * Clicar na letra da fileira ou entre os assentos: nada acontece e não há erro no console.
 * Total com 0 assentos mostra `0,00`; com 3 assentos mostra `84,00` (inteira) e `42,00` (meia) na Sala 01, e `108,00` (inteira) e `54,00` (meia) na Sala 02.
+
+---
+
+## 7. Acessibilidade dos assentos (versão 1.2.0)
+
+**Objetivo:** quem usa leitor de tela deve saber qual é cada assento, em que estado ele está e perceber as mudanças.
+
+| Situação | Lógica pretendida | Recursos JS previstos |
+| :--- | :--- | :--- |
+| Identificar o assento e seu estado | Na função `definirEstado`, escrever em cada assento um `aria-label` no formato "Assento A1, livre" (ou "selecionado", ou "ocupado"). O rótulo é atualizado sempre que o estado muda. | `setAttribute("aria-label", ...)`; concatenação de textos |
+| Indicar que o assento ocupado não pode ser usado | Marcar `aria-disabled="true"` nos ocupados e `"false"` nos demais. O botão continua clicável, para a mensagem do RF03 ainda aparecer. | `setAttribute("aria-disabled", ...)` |
+| Dar nome ao mapa | Marcar o mapa com `role="group"` e `aria-label="Mapa de assentos"`. | `setAttribute` |
+| Anunciar mudanças | Criar uma região invisível com `aria-live="polite"`. Ao selecionar ou desmarcar, escrever "Assento A1 selecionado. Total: R$ 28,00". Ao trocar o tipo de ingresso, anunciar o novo total. | `createElement`, `appendChild`, `textContent`, função `anunciar(texto)` |
+| Avisar erros e confirmações | A mensagem de erro (ex.: assento ocupado) usa `role="alert"`. Mensagens de sucesso usam `role="status"`. | `setAttribute("role", ...)` em `exibirMensagem` |
+| Estado inicial | No carregamento da página, aplicar o estado e o rótulo em todos os assentos, inclusive os que já nascem ocupados. | `for` sobre os assentos + `definirEstado` |
+
+**Testes sugeridos (executar antes de registrar):**
+
+* Inspecionar um assento livre, um selecionado e um ocupado e conferir o `aria-label` e o `aria-disabled`.
+* Navegar com a tecla Tab pelos assentos e confirmar que o leitor de tela (NVDA, Orca ou VoiceOver) lê número e estado.
+* Selecionar e desmarcar um assento e conferir o aviso com o total.
+* Clicar em um assento ocupado e conferir se o erro é lido.
