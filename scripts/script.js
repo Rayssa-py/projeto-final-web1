@@ -228,8 +228,7 @@ botaoVoltarCatalogo.addEventListener("click", function () {
 });
 
 botaoVoltarSalas.addEventListener("click", function () {
-  assentosSelecionados = [];
-  atualizarResumo();
+  limparSelecao();
   limparMensagem();
   mostrarTela("tela-salas");
 });
