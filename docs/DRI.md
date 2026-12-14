@@ -112,7 +112,7 @@ Essas melhorias e correções complementam os requisitos funcionais existentes, 
 | 13/12/2026 | Revisão dos requisitos técnicos e atualização das responsabilidades dos integrantes. | Manter a documentação de acordo com as exigências do professor e com a divisão de tarefas da equipe. |
 | 13/12/2026 | Publicação da aplicação no GitHub Pages e atualização do endereço no README. | Disponibilizar a aplicação para acesso e avaliação diretamente pelo navegador. |
 | 13/12/2026 | Execução dos testes funcionais por Rayssa e identificação da ausência do contador de assentos no painel de resumo. | Verificar o atendimento aos requisitos funcionais e identificar a pendência relacionada ao `RF06`. |
-| 14/12/2026 | Inclusão do elemento `qtd-assentos` no arquivo `index.html`, realizada por Felipe. | Corrigir a ausência da quantidade de assentos selecionados e atender integralmente ao requisito `RF06`. |
+| 13/12/2026 | Inclusão do elemento `qtd-assentos` no arquivo `index.html`, realizada por Felipe e registrada no commit `804c1e6`. | Corrigir a ausência da quantidade de assentos selecionados e atender integralmente ao requisito `RF06`. |
 | 14/12/2026 | Reexecução do teste T08 por Rayssa após a correção do HTML. | Confirmar a atualização dinâmica da quantidade de assentos selecionados e validar a correção do `RF06`. |
 | 14/12/2026 | Conclusão dos testes funcionais, técnicos e complementares. | Confirmar o atendimento aos oito requisitos funcionais e aos três requisitos técnicos definidos no DRI. |
 | 14/12/2026 | Atualização final do README e do DRI conforme os resultados da validação. | Consolidar a documentação e registrar a conclusão dos requisitos do projeto. |
