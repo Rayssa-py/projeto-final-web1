@@ -5,11 +5,11 @@
 * **Nome da aplicação:** CineMaranguape — Sistema Web de Seleção e Reserva de Lugares
 * **Contexto escolhido:** Cinema (Simulação de reserva de assentos em salas de exibição)
 * **Data de criação:** 08/12/2026
-* **Data da última atualização:** 13/12/2026
+* **Data da última atualização:** 14/12/2026
 
 | Nome do integrante | Usuário do GitHub | Responsabilidade principal |
 | :--- | :--- | :--- |
-| Rayssa Emelly | `@Rayssa-py` | Planejamento, documentação, wireframe, integração, validação e testes |
+| Rayssa Emelly | `@Rayssa-py` | Planejamento, documentação, wireframe, integração, publicação, validação e testes |
 | Felipe Chen Fan | `@felipechen14-droid` | Estruturação semântica em HTML (`RT01`) |
 | John Keyrrison | `@JKeyrrison` | Estilização, layout e mapa de lugares em CSS (`RT02`) |
 | Leandro Willyan | `@le4ndror` | Planejamento, lógica e interatividade em JavaScript (`RT03`) |
@@ -20,7 +20,7 @@
 
 O **CineMaranguape** é uma aplicação web interativa que simula o processo de escolha e reserva de poltronas em sessões de cinema diretamente pelo navegador. O sistema é voltado para espectadores que desejam consultar os filmes em cartaz, escolher uma sala e horário, visualizar a disposição dos assentos, verificar quais lugares estão livres ou ocupados e selecionar suas poltronas de preferência.
 
-Na aplicação, o usuário poderá visualizar o mapa completo da sala, clicar nos assentos disponíveis para marcá-los ou desmarcá-los, alternar o tipo de ingresso (Inteira ou Meia-entrada), acompanhar em tempo real os códigos dos lugares escolhidos e o valor total da reserva, além de confirmar a reserva ou limpar a seleção atual.
+Na aplicação, o usuário pode visualizar o mapa completo da sala, clicar nos assentos disponíveis para marcá-los ou desmarcá-los, alternar o tipo de ingresso (Inteira ou Meia-entrada), acompanhar em tempo real os códigos dos lugares escolhidos, a quantidade de assentos selecionados e o valor total da reserva, além de confirmar a reserva ou limpar a seleção atual.
 
 A aplicação funciona como uma simulação, sem realização de pagamentos, autenticação, utilização de banco de dados ou armazenamento permanente das reservas.
 
@@ -39,6 +39,10 @@ A aplicação funciona como uma simulação, sem realização de pagamentos, aut
 | **RF07** | Disponibilizar um botão "Confirmar Reserva", que altera os assentos selecionados para ocupados e reinicia o resumo, e um botão "Limpar Seleção", que permite cancelar a seleção atual. | Sim |
 | **RF08** | Permitir a navegação entre as telas de catálogo de filmes, seleção de sala e horário e mapa de reserva, mantendo o contexto da sessão selecionada. | Sim |
 
+Todos os requisitos funcionais foram implementados e validados durante os testes realizados nos dias 13 e 14 de dezembro de 2026.
+
+Os procedimentos e resultados estão registrados no [Relatório de Validação e Testes](relatorio-testes.md).
+
 ---
 
 ## 4. Requisitos técnicos
@@ -52,6 +56,8 @@ A aplicação funciona como uma simulação, sem realização de pagamentos, aut
 A aplicação deverá utilizar arquivos HTML, CSS e JavaScript separados, respeitando as boas práticas de organização dos recursos, indentação e utilização de nomes significativos para variáveis, funções, classes e identificadores.
 
 Não serão utilizados frameworks ou bibliotecas externas de CSS e JavaScript.
+
+Os três requisitos técnicos foram atendidos e validados por meio da inspeção dos arquivos e dos testes realizados no navegador.
 
 ---
 
@@ -78,8 +84,9 @@ Durante a evolução do projeto, foram incorporadas melhorias à interface e à 
 - Inclusão de atributos de acessibilidade para identificação dos assentos e de seus estados por leitores de tela.
 - Reinício do tipo de ingresso para inteira ao acessar uma sessão.
 - Limpeza da seleção atual ao retornar da tela de reserva para a seleção de salas.
+- Integração do contador de assentos selecionados ao painel de resumo, utilizando o identificador `qtd-assentos` no HTML, associado à atualização dinâmica realizada pelo JavaScript.
 
-Essas melhorias complementam os requisitos funcionais existentes, sem alterar os requisitos obrigatórios estabelecidos para o projeto.
+Essas melhorias e correções complementam os requisitos funcionais existentes, sem alterar os requisitos obrigatórios estabelecidos para o projeto.
 
 ---
 
@@ -104,3 +111,12 @@ Essas melhorias complementam os requisitos funcionais existentes, sem alterar os
 | 13/12/2026 | Retirada da previsão de cursor bloqueado nos assentos ocupados. | Adequar a documentação ao CSS implementado, preservando o bloqueio de seleção realizado pelo JavaScript (`RF03`). |
 | 13/12/2026 | Revisão dos requisitos técnicos e atualização das responsabilidades dos integrantes. | Manter a documentação de acordo com as exigências do professor e com a divisão de tarefas da equipe. |
 | 13/12/2026 | Publicação da aplicação no GitHub Pages e atualização do endereço no README. | Disponibilizar a aplicação para acesso e avaliação diretamente pelo navegador. |
+| 13/12/2026 | Execução dos testes funcionais por Rayssa e identificação da ausência do contador de assentos no painel de resumo. | Verificar o atendimento aos requisitos funcionais e identificar a pendência relacionada ao `RF06`. |
+| 14/12/2026 | Inclusão do elemento `qtd-assentos` no arquivo `index.html`, realizada por Felipe. | Corrigir a ausência da quantidade de assentos selecionados e atender integralmente ao requisito `RF06`. |
+| 14/12/2026 | Reexecução do teste T08 por Rayssa após a correção do HTML. | Confirmar a atualização dinâmica da quantidade de assentos selecionados e validar a correção do `RF06`. |
+| 14/12/2026 | Conclusão dos testes funcionais, técnicos e complementares. | Confirmar o atendimento aos oito requisitos funcionais e aos três requisitos técnicos definidos no DRI. |
+| 14/12/2026 | Atualização final do README e do DRI conforme os resultados da validação. | Consolidar a documentação e registrar a conclusão dos requisitos do projeto. |
+
+Ao final da validação, os 22 casos de teste foram aprovados, considerando a correção e a reexecução do teste relacionado ao contador de assentos.
+
+Os resultados detalhados estão registrados no [Relatório de Validação e Testes](relatorio-testes.md).
