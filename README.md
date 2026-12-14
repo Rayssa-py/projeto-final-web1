@@ -8,7 +8,8 @@
 
 <br>
 
-![Status](https://img.shields.io/badge/Status-Publicado-green?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Concluído-green?style=for-the-badge)
+![Testes](https://img.shields.io/badge/Testes-22%2F22%20Aprovados-green?style=for-the-badge)
 ![Instituição](https://img.shields.io/badge/IFCE-Campus%20Maranguape-green?style=for-the-badge)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -24,6 +25,8 @@
 
 O **CineMaranguape** é uma simulação de sistema de seleção e reserva de assentos para sessões de cinema, executado diretamente no navegador. O projeto tem como foco aplicar boas práticas de estruturação semântica, organização do layout e do mapa de assentos com Flexbox e manipulação dinâmica do DOM, utilizando exclusivamente **HTML, CSS e JavaScript puros** (sem frameworks ou bibliotecas externas).
 
+A aplicação permite consultar os filmes em cartaz, escolher uma sala e horário, selecionar assentos disponíveis, definir o tipo de ingresso, acompanhar o resumo e o valor total e confirmar uma reserva simulada.
+
 ### ✨ Funcionalidades do Projeto
 
 - [x] **RF01:** Mapa de lugares identificados individualmente por fileira e número.
@@ -31,9 +34,17 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
 - [x] **RF03:** Bloqueio de seleção para assentos previamente ocupados.
 - [x] **RF04:** Cálculo automático do valor total da reserva em tempo real.
 - [x] **RF05:** Seleção do tipo de ingresso (Inteira / Meia-entrada), com preço por sessão.
-- [ ] **RF06:** Painel de resumo listando os códigos dos assentos selecionados e a quantidade total (pendente de integração do contador no HTML).
+- [x] **RF06:** Painel de resumo atualizado dinamicamente com os códigos dos assentos selecionados e a quantidade total.
 - [x] **RF07:** Confirmação de reserva e limpeza da seleção.
 - [x] **RF08:** Navegação entre catálogo de filmes, seleção de salas e mapa de reserva.
+
+### 💻 Requisitos Técnicos
+
+- [x] **RT01:** Utilização de tags semânticas na estruturação do HTML.
+- [x] **RT02:** Utilização de Flexbox na organização do mapa de assentos.
+- [x] **RT03:** Implementação da lógica e da interatividade utilizando JavaScript puro.
+
+Todos os requisitos funcionais e técnicos definidos no DRI foram implementados e validados.
 
 ---
 
@@ -79,16 +90,22 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
   * Elaboração e revisão do wireframe da aplicação.
   * Organização do cronograma, acompanhamento dos commits e integração entre HTML, CSS e JavaScript.
   * Execução dos casos de teste, registro de falhas e validação das correções.
+  * Publicação da aplicação no GitHub Pages.
+  * Validação final dos requisitos funcionais e técnicos.
 
 * **Felipe Chen Fan (`@felipechen14-droid`) — Estruturação HTML**
   * Construção da estrutura base da página (`index.html`) utilizando tags semânticas (`RT01`).
   * Organização das seções do catálogo de filmes, seleção de salas, mapa de assentos, legenda e painel de resumo.
   * Identificação e organização dos elementos para integração com CSS e JavaScript.
+  * Correção e integração do contador de assentos selecionados no painel de resumo (`RF06`).
 
 * **John Keyrrison (`@JKeyrrison`) — Estilização e Layout CSS**
   * Desenvolvimento da identidade visual e dos estilos da aplicação (`style.css`).
   * Organização e alinhamento das fileiras e colunas do mapa de lugares utilizando **Flexbox** (`RT02`).
   * Diferenciação visual entre os estados dos assentos (disponível, selecionado e ocupado).
+  * Refinamento da representação visual dos assentos e da legenda.
+  * Estilização das telas, dos controles e das mensagens da aplicação.
+  * Ajuste do posicionamento do rodapé utilizando Flexbox.
 
 * **Leandro Willyan (`@le4ndror`) — Lógica e Interatividade JavaScript**
   * Elaboração e atualização do planejamento das funcionalidades JavaScript.
@@ -96,6 +113,9 @@ O **CineMaranguape** é uma simulação de sistema de seleção e reserva de ass
   * Controle da alternância de estados dos assentos, bloqueio de lugares ocupados e cálculos dinâmicos.
   * Atualização do resumo da reserva, confirmação e limpeza da seleção.
   * Implementação da navegação entre as telas da aplicação.
+  * Controle dos assentos ocupados separadamente por sessão.
+  * Implementação de melhorias de acessibilidade nos assentos.
+  * Reinício do tipo de ingresso e limpeza da seleção durante a navegação entre sessões.
 
 ---
 
@@ -127,6 +147,8 @@ A aplicação está publicada no GitHub Pages e pode ser acessada diretamente pe
 
 https://rayssa-py.github.io/projeto-final-web1/
 
+O funcionamento da aplicação publicada foi validado durante a execução dos testes.
+
 ---
 
 ## ▶️ Execução Local
@@ -144,6 +166,31 @@ Em seguida, acesse:
 http://localhost:8000
 
 A reserva é uma simulação. Os dados são mantidos apenas enquanto a página está aberta, sem utilização de banco de dados, pagamentos ou armazenamento permanente.
+
+---
+
+## 🧪 Validação e Testes
+
+A validação da aplicação foi realizada nos dias 13 e 14 de dezembro de 2026, por meio de testes no navegador e inspeção dos arquivos HTML, CSS e JavaScript.
+
+Foram verificados todos os requisitos funcionais e técnicos definidos no DRI, incluindo situações inesperadas, como a tentativa de confirmar uma reserva sem assentos selecionados e a realização de cliques consecutivos no mesmo assento.
+
+Durante a validação, foi identificada a ausência do contador de assentos selecionados no painel de resumo (`RF06`). A correção foi realizada no HTML em 14/12/2026 e posteriormente validada por meio da reexecução do teste correspondente.
+
+### Resultados finais
+
+| Indicador | Resultado |
+| :--- | :---: |
+| Total de casos de teste | 22 |
+| Casos de teste com falha identificada | 1 |
+| Falhas corrigidas e validadas | 1 |
+| Testes aprovados ao final da validação | 22 |
+| Pendências funcionais identificadas | 0 |
+| Taxa de aprovação final | **100%** |
+
+Não foram identificados erros de execução JavaScript durante os testes realizados.
+
+Os procedimentos, resultados, problemas identificados, correções e retestes são registrados no [Relatório de Validação e Testes](docs/relatorio-testes.md).
 
 ---
 
