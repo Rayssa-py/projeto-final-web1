@@ -165,7 +165,7 @@ Em seguida, acesse:
 
 http://localhost:8000
 
-A reserva é uma simulação. Os dados são mantidos apenas enquanto a página está aberta, sem utilização de banco de dados, pagamentos ou armazenamento permanente.
+A reserva é uma simulação. Os dados são mantidos temporariamente durante a execução da aplicação e não persistem após o recarregamento da página, sem utilização de banco de dados, pagamentos ou armazenamento permanente.
 
 ---
 
@@ -175,22 +175,29 @@ A validação da aplicação foi realizada nos dias 13 e 14 de dezembro de 2026,
 
 Foram verificados todos os requisitos funcionais e técnicos definidos no DRI, incluindo situações inesperadas, como a tentativa de confirmar uma reserva sem assentos selecionados e a realização de cliques consecutivos no mesmo assento.
 
-Durante a validação, foi identificada a ausência do contador de assentos selecionados no painel de resumo (`RF06`). A correção foi realizada no HTML em 14/12/2026 e posteriormente validada por meio da reexecução do teste correspondente.
+Durante a validação, foi identificada a ausência do contador de assentos selecionados no painel de resumo (`RF06`).
+
+A correção foi realizada por Felipe Chen Fan no arquivo `index.html`, registrada em 13/12/2026 no commit [`804c1e6`](https://github.com/Rayssa-py/projeto-final-web1/commit/804c1e6), com a mensagem "Adiciona contador de assentos selecionados - RF06".
+
+Em 14/12/2026, Rayssa Emelly realizou a reexecução do teste T08, confirmando a atualização dinâmica da quantidade de assentos durante a seleção, desmarcação e limpeza. O teste foi aprovado após a correção.
 
 ### Resultados finais
 
 | Indicador | Resultado |
 | :--- | :---: |
 | Total de casos de teste | 22 |
+| Testes aprovados na primeira execução | 21 |
 | Casos de teste com falha identificada | 1 |
 | Falhas corrigidas e validadas | 1 |
 | Testes aprovados ao final da validação | 22 |
 | Pendências funcionais identificadas | 0 |
+| Requisitos funcionais atendidos | 8 de 8 |
+| Requisitos técnicos atendidos | 3 de 3 |
 | Taxa de aprovação final | **100%** |
 
-Não foram identificados erros de execução JavaScript durante os testes realizados.
+Não foram identificados erros de execução JavaScript durante os testes realizados. Foi observada uma resposta HTTP 404 referente ao arquivo `favicon.ico`, que não comprometeu as funcionalidades avaliadas e não faz parte dos requisitos obrigatórios da aplicação.
 
-Os procedimentos, resultados, problemas identificados, correções e retestes são registrados no [Relatório de Validação e Testes](docs/relatorio-testes.md).
+Os procedimentos, resultados, problemas identificados, correções, commits e retestes estão registrados no [Relatório de Validação e Testes](docs/relatorio-testes.md).
 
 ---
 
